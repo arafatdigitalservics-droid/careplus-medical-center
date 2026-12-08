@@ -1,0 +1,515 @@
+import type { Article, Doctor, MedicalService } from '../types/clinic';
+
+export const CLINIC_IMAGES = {
+  hero: '/src/assets/images/hero_careplus_clinic_1796278616525.jpg',
+  diagnostics: '/src/assets/images/facility_diagnostics_suite_1796278615946.jpg',
+  drJenkins: '/src/assets/images/doctor_elena_rostova_1796278616577.jpg',
+  drReid: '/src/assets/images/doctor_marcus_vance_1796278616183.jpg',
+  drSharma: '/src/assets/images/doctor_priya_nair_1796278617737.jpg',
+  drChen: '/src/assets/images/doctor_david_chen_1796278617967.jpg',
+};
+
+export const ALL_CLINIC_TIME_SLOTS = [
+  '08:30 AM',
+  '09:00 AM',
+  '09:30 AM',
+  '10:00 AM',
+  '10:30 AM',
+  '11:00 AM',
+  '11:30 AM',
+  '01:00 PM',
+  '01:30 PM',
+  '02:00 PM',
+  '02:30 PM',
+  '03:00 PM',
+  '03:30 PM',
+  '04:00 PM',
+  '04:30 PM',
+];
+
+export const WEEK_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+export const MEDICAL_SERVICES: MedicalService[] = [
+  {
+    id: 'general-consultation',
+    name: 'General Consultation',
+    tagline: 'Comprehensive primary care, preventive screening, and chronic condition coordination.',
+    description:
+      'Our General Consultation & Internal Medicine practice serves as the foundation of lifelong wellness at CarePlus Medical Center. Board-certified internists conduct thorough 30-minute evaluations covering preventive screenings, acute illness diagnosis, medication reconciliation, and personalized metabolic health planning.',
+    benefits: [
+      'Same-day primary care availability for acute symptoms',
+      'Annual preventive physicals with metabolic & lipid profiling',
+      'Coordinated specialist referrals across all 10 clinic departments',
+      'Digital care summaries and prescription management',
+    ],
+    prepInstructions:
+      'Bring a current list of medications and any prior lab results from the past 12 months. Fasting is only required if blood work is scheduled.',
+    durationMinutes: 30,
+    baseFee: 120,
+    leadDoctorId: 'dr-michael-reid',
+    equipmentHighlights: ['Digital Vital Telemetry', 'Point-of-Care ECG', 'Spirometry Unit'],
+  },
+  {
+    id: 'dental-care',
+    name: 'Dental Care',
+    tagline: 'Digital 3D restorative dentistry, periodontal therapy, and preventive oral hygiene.',
+    description:
+      'CarePlus Dental Care merges gentle chairside care with 3D Cone Beam CT imaging and digital intraoral scanning. From routine ultrasonic cleanings and pediatric sealants to ceramic restorations and endodontic care, every suite is engineered for comfort and clinical precision.',
+    benefits: [
+      'Low-radiation 3D CBCT digital dental imaging',
+      'Zero-impression intraoral optical scanning for crowns',
+      'Preventive periodontal maintenance and oral cancer screening',
+      'Dedicated dental anxiety comfort protocols',
+    ],
+    prepInstructions:
+      'Please arrive 10 minutes early for updated dental imaging forms and disclose any antibiotic pre-medication requirements.',
+    durationMinutes: 45,
+    baseFee: 145,
+    leadDoctorId: 'dr-hannah-alvarez',
+    equipmentHighlights: ['3D CBCT Scanner', 'Intraoral Optical Scanner', 'Ultrasonic Scalers'],
+  },
+  {
+    id: 'cardiology',
+    name: 'Cardiology',
+    tagline: 'Non-invasive cardiovascular diagnostics, echocardiography, and preventive heart care.',
+    description:
+      'Led by fellowship-trained cardiologists, the CarePlus Heart & Vascular Center delivers rapid evaluation of hypertension, arrhythmias, chest discomfort, and coronary risk. Integrated echocardiography, stress testing, and ambulatory Holter monitoring happen under one roof.',
+    benefits: [
+      'High-resolution 4D transthoracic echocardiography on site',
+      'Continuous 14-day patch telemetry for arrhythmia detection',
+      'Personalized hypertension and lipid optimization plans',
+      'Direct coordination with Cardiac Imaging MRI Suite',
+    ],
+    prepInstructions:
+      'Wear comfortable two-piece clothing for ECG or echocardiogram access. Avoid caffeine 4 hours prior if a stress test is ordered.',
+    durationMinutes: 45,
+    baseFee: 210,
+    leadDoctorId: 'dr-susan-jenkins',
+    equipmentHighlights: ['4D Echocardiography', '12-Lead Digital ECG', 'Cardiac MRI Integration'],
+  },
+  {
+    id: 'pediatrics',
+    name: 'Pediatrics',
+    tagline: 'Compassionate developmental care, immunizations, and adolescent medicine from birth to 18.',
+    description:
+      'Our Pediatrics wing provides calm, child-centered medical rooms separate from adult waiting areas. Pediatricians partner with families for newborn weight checks, milestone tracking, evidence-based immunizations, school physicals, and same-day pediatric sick visits.',
+    benefits: [
+      'Dedicated family-friendly entrance and sensory-calm exam rooms',
+      'Complete CDC immunization schedule and electronic records',
+      'Developmental, vision, and hearing screenings at every well-child visit',
+      'Direct nurse triage line for urgent fever or respiratory concerns',
+    ],
+    prepInstructions:
+      'Bring your child’s immunization booklet and current school or sports physical forms if completion is needed during the visit.',
+    durationMinutes: 30,
+    baseFee: 130,
+    leadDoctorId: 'dr-samuel-okafor',
+    equipmentHighlights: ['Pediatric Oto-Optics', 'Digital Growth Tracking', 'Nebulizer Therapy'],
+  },
+  {
+    id: 'diagnostic-services',
+    name: 'Diagnostic Services',
+    tagline: '3-Tesla MRI, 128-slice low-dose CT, ultrasound, and digital radiology with 24-hour reporting.',
+    description:
+      'Equipped with a wide-bore 3T MRI and ultra-low-dose 128-slice CT scanner, CarePlus Diagnostic Services eliminates multi-week imaging delays. Board-certified radiologists interpret studies directly alongside your referring physician for rapid clinical clarity.',
+    benefits: [
+      'Wide-bore 70cm 3T MRI reducing claustrophobia during scans',
+      'Ultra-low radiation digital X-ray and 128-slice CT angiography',
+      'High-definition vascular, abdominal, and obstetric ultrasound',
+      'Structured radiology reports delivered within 24 hours',
+    ],
+    prepInstructions:
+      'Remove all metallic jewelry before MRI appointments. Notify staff of any implanted pacemakers, cochlear devices, or contrast allergies.',
+    durationMinutes: 45,
+    baseFee: 260,
+    leadDoctorId: 'dr-rachel-kim',
+    equipmentHighlights: ['Wide-Bore 3T MRI', '128-Slice Low-Dose CT', 'Doppler Ultrasound'],
+  },
+  {
+    id: 'emergency-care',
+    name: 'Emergency Care',
+    tagline: '24/7 acute stabilization, trauma triage, laceration repair, and rapid cardiac intervention.',
+    description:
+      'Open 24 hours a day, 365 days a year, our Emergency & Urgent Stabilization Unit provides immediate physician-led triage with average door-to-doctor times under 12 minutes. Equipped for acute chest pain, fractures, severe infections, and pediatric emergencies.',
+    benefits: [
+      '24/7 board-certified emergency physicians and trauma nurses',
+      'Direct bedside ultrasound, stat troponin labs, and portable X-ray',
+      'Dedicated minor trauma and sterile laceration repair bay',
+      'Seamless transfer coordination with regional tertiary surgical centers',
+    ],
+    prepInstructions:
+      'For life-threatening emergencies, call 911 or proceed directly to the North Ambulance Bay. Non-critical urgent visits may book a priority triage slot.',
+    durationMinutes: 30,
+    baseFee: 195,
+    leadDoctorId: 'dr-omar-farooq',
+    equipmentHighlights: ['Bedside POCUS Ultrasound', 'Trauma Resuscitation Bay', 'Stat Point-of-Care Lab'],
+  },
+  {
+    id: 'dermatology',
+    name: 'Dermatology',
+    tagline: 'Clinical skin cancer screening, digital dermoscopy, and targeted eczema & acne therapies.',
+    description:
+      'CarePlus Dermatology combines medical dermatology, pediatric skin care, and minimally invasive surgical excisions. Using polarized digital dermoscopy, our dermatologists map atypical moles over time and treat complex autoimmune, inflammatory, and infectious skin conditions.',
+    benefits: [
+      'Full-body mole mapping with high-magnification digital dermoscopy',
+      'Targeted biologics and phototherapy for psoriasis and eczema',
+      'In-office skin biopsies with 72-hour dermatopathology turnaround',
+      'Evidence-based acne, rosacea, and hair loss treatment protocols',
+    ],
+    prepInstructions:
+      'Please avoid wearing heavy makeup, nail polish, or self-tanner on the day of a full-body skin examination.',
+    durationMinutes: 30,
+    baseFee: 165,
+    leadDoctorId: 'dr-priya-sharma',
+    equipmentHighlights: ['Digital Dermoscopy', 'Narrowband UVB Phototherapy', 'Cryosurgery Suite'],
+  },
+  {
+    id: 'orthopedics',
+    name: 'Orthopedics',
+    tagline: 'Sports injury recovery, joint preservation, arthroscopic consultation, and spine care.',
+    description:
+      'Our Orthopedics & Sports Medicine division helps patients regain pain-free mobility without unnecessary surgery. Specialists evaluate rotator cuff tears, ACL injuries, osteoarthritis, and spinal nerve compression using on-site digital radiography and musculoskeletal ultrasound.',
+    benefits: [
+      'Ultrasound-guided joint injections and platelet-rich therapy',
+      'Comprehensive sports concussion and ligament rehabilitation plans',
+      'Pre-surgical and post-operative orthopedic recovery coordination',
+      'Same-week fracture casting, bracing, and physical therapy alignment',
+    ],
+    prepInstructions:
+      'Bring any external MRI or X-ray CDs/reports and wear athletic shorts or loose sleeves allowing examination of the affected joint.',
+    durationMinutes: 40,
+    baseFee: 190,
+    leadDoctorId: 'dr-david-chen',
+    equipmentHighlights: ['MSK Ultrasound', 'Digital Weight-Bearing X-Ray', 'Gait Analysis Mat'],
+  },
+  {
+    id: 'gynecology',
+    name: 'Gynecology',
+    tagline: 'Preventive women’s wellness, prenatal care, hormonal health, and minimally invasive diagnostics.',
+    description:
+      'CarePlus Gynecology provides respectful, evidence-based women’s healthcare across every stage of life. Services encompass annual well-woman exams, HPV screening, PCOS and endometriosis management, menopause support, and early prenatal ultrasound monitoring.',
+    benefits: [
+      'Private women’s health wing with dedicated nursing support',
+      'High-definition pelvic and prenatal 3D ultrasound suite',
+      'Comprehensive endocrine, fertility, and perimenopause counseling',
+      'Colposcopy and minimally invasive outpatient procedures',
+    ],
+    prepInstructions:
+      'For pelvic ultrasound appointments, please drink 24 oz of water 1 hour prior unless instructed otherwise by your physician.',
+    durationMinutes: 40,
+    baseFee: 175,
+    leadDoctorId: 'dr-claire-dubois',
+    equipmentHighlights: ['3D Pelvic Ultrasound', 'Digital Colposcopy', 'Fetal Doppler Telemetry'],
+  },
+  {
+    id: 'laboratory-services',
+    name: 'Laboratory Services',
+    tagline: 'CAP-accredited hematology, clinical chemistry, allergy panels, and rapid PCR diagnostics.',
+    description:
+      'Our on-site Clinical Laboratory runs automated hematology, comprehensive metabolic panels, HbA1c, thyroid profiles, autoimmune markers, and multiplex respiratory PCR assays. Most routine lab results are reviewed by your ordering physician within 4 to 12 hours.',
+    benefits: [
+      'Walk-in and scheduled early-morning fasting phlebotomy bays',
+      'Same-day results for CBC, CMP, Lipid, Thyroid, and Urinalysis',
+      'Rapid 45-minute molecular PCR testing for respiratory & viral panels',
+      'Automated results synced directly to your Patient Portal',
+    ],
+    prepInstructions:
+      'Fast (water only) for 8–10 hours prior to lipid or fasting glucose blood draws. Stay well hydrated before arrival.',
+    durationMinutes: 20,
+    baseFee: 65,
+    leadDoctorId: 'dr-arjun-patel',
+    equipmentHighlights: ['Automated Immunoassay Analyzer', 'Multiplex PCR System', 'Cryo Sample Vault'],
+  },
+];
+
+export const DOCTORS_CATALOG: Doctor[] = [
+  {
+    id: 'dr-susan-jenkins',
+    name: 'Dr. Susan Jenkins, MD, FACC',
+    specialty: 'Cardiology',
+    departmentId: 'cardiology',
+    qualifications: 'MD, Johns Hopkins University · Fellowship in Cardiovascular Disease',
+    experienceYears: 16,
+    bio: 'Chief of Cardiology at CarePlus Medical Center specializing in preventive lipidology, heart failure management, and non-invasive echocardiography. Dr. Jenkins has led over 12,000 cardiac evaluations and champions early cardiovascular risk detection.',
+    availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    availableSlots: ['09:00 AM', '09:30 AM', '10:30 AM', '11:30 AM', '01:30 PM', '02:30 PM', '03:30 PM'],
+    consultationFee: 210,
+    avatarUrl: CLINIC_IMAGES.drJenkins,
+    officeSuite: 'Heart Wing · Suite 304',
+    rating: 4.9,
+    reviewCount: 318,
+    featured: true,
+    languages: ['English', 'Spanish'],
+  },
+  {
+    id: 'dr-michael-reid',
+    name: 'Dr. Michael Reid, MD',
+    specialty: 'General Consultation',
+    departmentId: 'general-consultation',
+    qualifications: 'MD, Columbia University · Board Certified in Internal Medicine',
+    experienceYears: 13,
+    bio: 'Lead Internist focused on comprehensive adult primary care, metabolic longevity, hypertension control, and coordinated multi-specialty diagnostics. Known for unhurried consultations and clear, actionable care plans.',
+    availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    availableSlots: ['08:30 AM', '09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'],
+    consultationFee: 120,
+    avatarUrl: CLINIC_IMAGES.drReid,
+    officeSuite: 'Main Pavilion · Suite 108',
+    rating: 4.9,
+    reviewCount: 412,
+    featured: true,
+    languages: ['English'],
+  },
+  {
+    id: 'dr-priya-sharma',
+    name: 'Dr. Priya Sharma, MD, FAAD',
+    specialty: 'Dermatology',
+    departmentId: 'dermatology',
+    qualifications: 'MD, Stanford School of Medicine · Fellow, American Academy of Dermatology',
+    experienceYears: 11,
+    bio: 'Board-certified dermatologist specializing in digital dermoscopy, early melanoma detection, chronic inflammatory skin disorders, and pediatric dermatology. Combines clinical precision with patient-friendly education.',
+    availableDays: ['Mon', 'Tue', 'Thu', 'Fri'],
+    availableSlots: ['09:30 AM', '10:30 AM', '11:30 AM', '01:30 PM', '02:30 PM', '03:30 PM', '04:30 PM'],
+    consultationFee: 165,
+    avatarUrl: CLINIC_IMAGES.drSharma,
+    officeSuite: 'East Clinical Tower · Suite 212',
+    rating: 4.8,
+    reviewCount: 264,
+    featured: true,
+    languages: ['English', 'Hindi'],
+  },
+  {
+    id: 'dr-david-chen',
+    name: 'Dr. David Chen, MD, FACS',
+    specialty: 'Orthopedics',
+    departmentId: 'orthopedics',
+    qualifications: 'MD, UCSF · Orthopedic Sports Medicine Fellowship',
+    experienceYears: 15,
+    bio: 'Senior orthopedic and sports medicine specialist concentrating on joint preservation, shoulder and knee ligament injuries, and ultrasound-guided musculoskeletal interventions.',
+    availableDays: ['Mon', 'Wed', 'Thu', 'Fri'],
+    availableSlots: ['08:30 AM', '09:30 AM', '10:30 AM', '01:00 PM', '02:00 PM', '03:00 PM'],
+    consultationFee: 190,
+    avatarUrl: CLINIC_IMAGES.drChen,
+    officeSuite: 'Mobility Center · Suite 220',
+    rating: 4.9,
+    reviewCount: 289,
+    featured: true,
+    languages: ['English', 'Mandarin'],
+  },
+  {
+    id: 'dr-hannah-alvarez',
+    name: 'Dr. Hannah Alvarez, DDS, MS',
+    specialty: 'Dental Care',
+    departmentId: 'dental-care',
+    qualifications: 'DDS, University of Michigan · MS in Restorative Dentistry',
+    experienceYears: 10,
+    bio: 'Director of Dental Care specializing in digital 3D prosthodontics, gentle root canal therapy, and preventive periodontal wellness for adults and families.',
+    availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Sat'],
+    availableSlots: ['09:00 AM', '10:00 AM', '11:00 AM', '01:30 PM', '02:30 PM', '04:00 PM'],
+    consultationFee: 145,
+    avatarUrl: '',
+    officeSuite: 'Dental Pavilion · Suite 115',
+    rating: 4.8,
+    reviewCount: 195,
+    featured: false,
+    languages: ['English', 'Spanish'],
+  },
+  {
+    id: 'dr-samuel-okafor',
+    name: 'Dr. Samuel Okafor, MD, FAAP',
+    specialty: 'Pediatrics',
+    departmentId: 'pediatrics',
+    qualifications: 'MD, University of Pennsylvania · Board Certified Pediatrician',
+    experienceYears: 14,
+    bio: 'Dedicated pediatrician caring for newborns, children, and adolescents with expertise in childhood asthma, developmental milestones, and family preventive care.',
+    availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    availableSlots: ['08:30 AM', '09:30 AM', '10:30 AM', '11:30 AM', '02:00 PM', '03:00 PM', '04:00 PM'],
+    consultationFee: 130,
+    avatarUrl: '',
+    officeSuite: 'Family Wing · Suite 102',
+    rating: 5.0,
+    reviewCount: 342,
+    featured: false,
+    languages: ['English', 'French'],
+  },
+  {
+    id: 'dr-rachel-kim',
+    name: 'Dr. Rachel Kim, MD',
+    specialty: 'Diagnostic Services',
+    departmentId: 'diagnostic-services',
+    qualifications: 'MD, Yale School of Medicine · Neuroradiology & Body Imaging Fellowship',
+    experienceYears: 12,
+    bio: 'Chief of Diagnostic Radiology overseeing CarePlus 3T MRI, 128-slice CT, and ultrasound protocols with rapid 24-hour specialist consultation.',
+    availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    availableSlots: ['08:30 AM', '09:30 AM', '11:00 AM', '01:00 PM', '02:30 PM', '03:30 PM'],
+    consultationFee: 260,
+    avatarUrl: '',
+    officeSuite: 'Imaging Suite · Ground Floor',
+    rating: 4.9,
+    reviewCount: 148,
+    featured: false,
+    languages: ['English', 'Korean'],
+  },
+  {
+    id: 'dr-omar-farooq',
+    name: 'Dr. Omar Farooq, MD, FACEP',
+    specialty: 'Emergency Care',
+    departmentId: 'emergency-care',
+    qualifications: 'MD, Northwestern University · Board Certified in Emergency Medicine',
+    experienceYears: 17,
+    bio: 'Medical Director of Emergency & Urgent Care leading rapid trauma triage, bedside point-of-care ultrasound, and acute cardiac stabilization.',
+    availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    availableSlots: ['08:30 AM', '10:00 AM', '11:30 AM', '01:00 PM', '02:30 PM', '04:00 PM'],
+    consultationFee: 195,
+    avatarUrl: '',
+    officeSuite: 'Urgent Triage · North Bay',
+    rating: 4.9,
+    reviewCount: 276,
+    featured: false,
+    languages: ['English', 'Arabic'],
+  },
+  {
+    id: 'dr-claire-dubois',
+    name: 'Dr. Claire Dubois, MD, FACOG',
+    specialty: 'Gynecology',
+    departmentId: 'gynecology',
+    qualifications: 'MD, Harvard Medical School · Obstetrics & Gynecology Residency',
+    experienceYears: 14,
+    bio: 'Board-certified OB/GYN dedicated to holistic women’s health, prenatal ultrasound care, minimally invasive gynecology, and hormonal balance.',
+    availableDays: ['Mon', 'Tue', 'Wed', 'Fri'],
+    availableSlots: ['09:00 AM', '10:00 AM', '11:00 AM', '01:30 PM', '02:30 PM', '03:30 PM'],
+    consultationFee: 175,
+    avatarUrl: '',
+    officeSuite: 'Women’s Center · Suite 205',
+    rating: 4.9,
+    reviewCount: 231,
+    featured: false,
+    languages: ['English', 'French'],
+  },
+  {
+    id: 'dr-arjun-patel',
+    name: 'Dr. Arjun Patel, MD, FCAP',
+    specialty: 'Laboratory Services',
+    departmentId: 'laboratory-services',
+    qualifications: 'MD, Duke University · Clinical Pathology & Molecular Diagnostics',
+    experienceYears: 11,
+    bio: 'Director of Laboratory Medicine ensuring CAP-accredited diagnostic accuracy across hematology, endocrine assays, and rapid molecular PCR screening.',
+    availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    availableSlots: ['08:30 AM', '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', '11:00 AM'],
+    consultationFee: 65,
+    avatarUrl: '',
+    officeSuite: 'Clinical Lab · Suite 101',
+    rating: 4.8,
+    reviewCount: 164,
+    featured: false,
+    languages: ['English', 'Gujarati'],
+  },
+];
+
+export const HEALTHCARE_ARTICLES: Article[] = [
+  {
+    id: 'art-cardiac-prevention-2026',
+    title: 'Understanding Preventive Lipid Panels and ApoB Beyond Standard Cholesterol',
+    category: 'Cardiology',
+    authorName: 'Dr. Susan Jenkins, MD, FACC',
+    publishedDate: 'November 18, 2026',
+    readTime: '5 min read',
+    excerpt:
+      'Why modern preventive cardiology looks beyond LDL-C alone to identify silent arterial risk years before symptoms develop.',
+    content:
+      'Standard cholesterol tests measure the mass of cholesterol carried inside LDL particles, yet two patients with identical LDL-C levels can have markedly different cardiovascular risk. At CarePlus Cardiology, we pair standard fasting lipid profiles with Apolipoprotein B (ApoB) and Lipoprotein(a) screening during comprehensive adult assessments.\n\nApoB directly counts the number of atherogenic particles circulating in the bloodstream. When paired with blood pressure telemetry, resting ECG, and targeted nutritional counseling, early ApoB optimization allows patients to lower long-term plaque burden decades before an acute event.\n\nSpeak with your CarePlus internist or cardiologist to determine whether an advanced preventive lipid baseline is right for your annual physical.',
+  },
+  {
+    id: 'art-wide-bore-mri-comfort',
+    title: 'How Wide-Bore 3-Tesla MRI Delivers Faster, Calmer Diagnostic Imaging',
+    category: 'Diagnostic Services',
+    authorName: 'Dr. Rachel Kim, MD',
+    publishedDate: 'November 09, 2026',
+    readTime: '4 min read',
+    excerpt:
+      'A closer look at how acoustic dampening and 70cm wide-bore architecture transform neurological, cardiac, and joint imaging.',
+    content:
+      'Patients frequently delay essential diagnostic imaging due to anxiety inside narrow scanner tunnels. Our Diagnostic Services wing utilizes a 70cm wide-bore 3-Tesla MRI system engineered with silent-scan gradient coils and natural circadian lighting.\n\nHigher 3T magnetic field strength captures twice the signal-to-noise ratio of legacy 1.5T machines, shortening exam times by up to 35% while producing sharper visualization of cartilage, cerebral vessels, and cardiac muscle.\n\nEvery scan at CarePlus is reviewed directly by board-certified subspecialty radiologists, with digital images and structured reports shared straight to your referring doctor within 24 hours.',
+  },
+  {
+    id: 'art-pediatric-sleep-respiratory',
+    title: 'Seasonal Respiratory Care for Children: When to Monitor vs. Book a Clinic Visit',
+    category: 'Pediatrics',
+    authorName: 'Dr. Samuel Okafor, MD, FAAP',
+    publishedDate: 'October 27, 2026',
+    readTime: '4 min read',
+    excerpt:
+      'Practical clinical guidance for parents navigating autumn viral fevers, ear discomfort, and pediatric asthma flare-ups.',
+    content:
+      'Most childhood viral upper respiratory infections resolve with hydration, fever comfort, and rest over 5 to 7 days. However, recognizing early warning signs helps families act calmly and promptly.\n\nSchedule a same-day Pediatric evaluation if a child exhibits persistent fever above 102°F for more than 48 hours, rapid breathing, rib retractions, wheezing, or ear pain interfering with sleep. In infants under 3 months, any temperature of 100.4°F or higher warrants immediate physician evaluation.\n\nCarePlus Pediatrics maintains reserved same-day sick-visit slots alongside our 45-minute multiplex respiratory PCR lab for rapid, targeted answers.',
+  },
+  {
+    id: 'art-skin-screening-dermoscopy',
+    title: 'Annual Digital Dermoscopy: What Happens During a 20-Minute Full-Body Skin Check',
+    category: 'Dermatology',
+    authorName: 'Dr. Priya Sharma, MD, FAAD',
+    publishedDate: 'October 14, 2026',
+    readTime: '3 min read',
+    excerpt:
+      'Early detection remains the single most effective safeguard in dermatology. Here is how polarized dermoscopy maps subtle changes.',
+    content:
+      'Many patients postpone skin checks because they assume only sunburned or painful lesions require evaluation. In reality, early basal cell, squamous cell, and melanoma changes are typically painless and subtle to the unaided eye.\n\nDuring a CarePlus Dermatology exam, a polarized digital dermatoscope illuminates subsurface pigment structures and vascular patterns up to 10x magnification without discomfort. Baseline images of atypical moles allow side-by-side comparison year over year, reducing unnecessary biopsies while catching true changes early.',
+  },
+];
+
+export const PATIENT_TESTIMONIALS = [
+  {
+    name: 'Elena Morales',
+    context: 'Cardiology & Diagnostic Imaging · Patient since 2024',
+    quote:
+      'My primary doctor noticed an irregular heart rhythm during a Tuesday checkup, and I had an echocardiogram with Dr. Jenkins that same afternoon. Having lab work, imaging, and cardiology coordinated in one building saved me weeks of anxious waiting.',
+  },
+  {
+    name: 'Jonathan Mercer',
+    context: 'Orthopedics & Physical Recovery · Patient since 2023',
+    quote:
+      'After tearing my meniscus, booking an appointment online took under two minutes and showed real-time slots. Dr. Chen reviewed my 3T MRI with me line by line and guided a non-surgical recovery that got me back to running in ten weeks.',
+  },
+  {
+    name: 'Amara Osei',
+    context: 'Pediatrics & Family Care · Patient since 2022',
+    quote:
+      'The separate family entrance and calm pediatric rooms make every visit effortless for our two kids. Downloading immunization records and appointment receipts straight from the Patient Portal saves hours during school enrollment.',
+  },
+];
+
+export const CLINIC_TRUST_METRICS = [
+  { value: '14+', label: 'Years of Clinical Excellence', detail: 'Serving the community since 2012' },
+  { value: '10', label: 'Specialized Departments', detail: 'Integrated outpatient & urgent care' },
+  { value: '48,500+', label: 'Annual Patient Visits', detail: '98.4% verified patient satisfaction' },
+  { value: '< 12 min', label: 'Average Urgent Triage', detail: '24/7 physician-led emergency bay' },
+];
+
+export const OPENING_HOURS = [
+  { days: 'Monday – Friday', hours: '08:00 AM – 08:00 PM', note: 'All Outpatient & Lab Suites' },
+  { days: 'Saturday', hours: '08:30 AM – 05:00 PM', note: 'General, Pediatrics, Dental & Lab' },
+  { days: 'Sunday', hours: '10:00 AM – 03:00 PM', note: 'Urgent Outpatient Walk-Ins' },
+  { days: 'Emergency & Trauma Unit', hours: 'Open 24 / 7 / 365', note: 'North Ambulance Bay · Direct Triage' },
+];
+
+export const CLINIC_EQUIPMENT = [
+  {
+    title: 'Wide-Bore 3-Tesla MRI Suite',
+    department: 'Diagnostic Services',
+    detail: '70cm comfort bore with silent gradient coils and sub-millimeter neurological and cardiac resolution.',
+  },
+  {
+    title: '128-Slice Low-Dose CT & Angiography',
+    department: 'Cardiology & Radiology',
+    detail: 'Rapid volumetric chest, vascular, and orthopedic imaging using up to 60% lower radiation dose.',
+  },
+  {
+    title: '3D CBCT & Optical Intraoral Scanners',
+    department: 'Dental Care',
+    detail: 'High-precision digital dental mapping eliminating messy putty impressions.',
+  },
+  {
+    title: 'Automated CAP-Accredited Core Lab',
+    department: 'Laboratory Services',
+    detail: 'Closed-tube hematology, endocrine immunoassay, and 45-minute multiplex PCR diagnostics.',
+  },
+];

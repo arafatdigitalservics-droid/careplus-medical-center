@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private patient or staff user profile and notification preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "dateOfBirth": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "bloodGroup": { "type": "string", "minLength": 0, "maxLength": 16 },
+        "emergencyContact": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["patient", "doctor", "admin"] },
+        "notifyEmail": { "type": "boolean" },
+        "notifySms": { "type": "boolean" },
+        "notifyReminders": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "notifyEmail", "notifySms", "notifyReminders", "createdAt", "updatedAt"]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Public physician directory record and clinic schedule configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "specialty": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "departmentId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "qualifications": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "experienceYears": { "type": "number" },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "availableDays": { "type": "array" },
+        "availableSlots": { "type": "array" },
+        "consultationFee": { "type": "number" },
+        "avatarUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "officeSuite": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "ownerUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "specialty", "departmentId", "qualifications", "experienceYears", "bio", "availableDays", "availableSlots", "consultationFee", "avatarUrl", "officeSuite", "rating", "reviewCount", "featured", "updatedAt"]
+    },
+    "MedicalService": {
+      "title": "MedicalService",
+      "description": "Clinical department and medical service offering.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 2000 },
+        "benefits": { "type": "array" },
+        "prepInstructions": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "durationMinutes": { "type": "number" },
+        "baseFee": { "type": "number" },
+        "leadDoctorId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "tagline", "description", "benefits", "prepInstructions", "durationMinutes", "baseFee", "leadDoctorId", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient medical appointment booking record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceNumber": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "patientPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "patientEmail": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "patientDob": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "departmentId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "doctorId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorName": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "doctorOwnerUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "appointmentDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timeSlot": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "appointmentType": { "type": "string", "enum": ["In-Person Consultation", "Follow-Up Visit", "Telehealth Video", "Diagnostic Review"] },
+        "reason": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled", "Rejected", "No-show"] },
+        "doctorNotes": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "consultationFee": { "type": "number" },
+        "slotLockId": { "type": "string", "minLength": 5, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "referenceNumber", "patientUid", "patientName", "patientPhone", "patientEmail", "departmentId", "departmentName", "doctorId", "doctorName", "doctorOwnerUid", "appointmentDate", "timeSlot", "appointmentType", "status", "consultationFee", "slotLockId", "createdAt", "updatedAt"]
+    },
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Atomic non-PII slot reservation lock preventing double-booking.",
+      "type": "object",
+      "properties": {
+        "doctorId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appointmentDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timeSlot": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "appointmentId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doctorId", "appointmentDate", "timeSlot", "appointmentId", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Patient or doctor status alert and appointment confirmation log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "type": { "type": "string", "enum": ["appointment_confirmed", "appointment_cancelled", "appointment_rescheduled", "appointment_reminder", "status_update"] },
+        "appointmentId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "isRead", "createdAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Public clinical health education article.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "publishedDate": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "readTime": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "excerpt": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 5000 }
+      },
+      "required": ["id", "title", "category", "authorName", "publishedDate", "readTime", "excerpt", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles with PII and notification preferences."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/Doctor" },
+      "description": "Public physician profiles and clinic schedules."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/MedicalService" },
+      "description": "Public 10 clinical services directory."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Protected appointment bookings and clinical status."
+    },
+    "/booked_slots/{slotLockId}": {
+      "schema": { "$ref": "#/entities/BookedSlot" },
+      "description": "Atomic non-PII slot reservation locks."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped appointment alerts and reminders."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Public healthcare knowledge base articles."
+    }
+  }
+}
